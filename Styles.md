@@ -1,29 +1,51 @@
-# style specifiers
+# Style specifiers
+
+## In short
+
+In "make-password" tool, we can choose various styles of
+generated passphrases by "specifiers".
+
+Simple specifiers is like a short mnemonic like 
+`d16` (16 digits), `x8` (8 hexadecimals) or `A8` (8 alphabets or numeric digits),
+also `e5` (5 English words) or `-j5` (5 Japanese words separated by hyphens).
+We can put it together as `A8-d8` or `-e5-d10`.
+
+Additionally, you can specify 'entropy' of generated passphrases in bits,
+like `e:100` or `j:100`, or `x:128`.
+
+More detailed combinations of style specifiers are described below.
 
 ## Character sets and repeat counts.
 
 Most common-case styles of random passwords are specified with
 single-character mnemonics, followed by a number representing
-character counts.
+character counts. For example:
 
  * `d16`: 16 numeric digits (e.g. `1234567890123456`)
- * `l8`: 8 lower-case characters (e.g. `abcdefgh`)
- * `a8`: 8 lowercase-or-numeric characters (e.g. `a1b2c3d4`)
  * `A8`: 8 alpha-numeric characters (e.g. `a1Ab2Bc3`)
- * `s8`: 8 ASCII printable symbols (e.g. `a1A!b2?B`)
- * `x`,`X` for hexadecimal digits
- * `B`,`b` for "BASE64" characters (original, FSSAFE variant).
-
+ * `x16`: 16-digit hexadecimal number (e.g. `0123456789abcdef`).
+ 
 There are also some character sets called by names:
 for example, `[base32]` gives a character set composed of
 lowercase-alphabet or digits from 2 to 7.
 (e.g. `[base32]7`: `a2b3c4d`)
 
 The currently-available names for character sets are as follows:
-base32, base32upper, upper, lower (`l`), digit (`d`),
-base64 (`B`), base64_fssafe (`b`), alnum (`A`),
-lower_alnum (`a`), xdigit (`x`), upper_xdigit (`X`),
-graph (`s`).
+
+ | name | mnemonic | content | num. characters |
+ |------|----------|---------|----------------:|
+ | `digit` | `d` | decimal digits (0-9) | 10 |
+ | `lower` | `l` | lowercase alphabets (a-z) | 26 |
+ | `upper` |     | capital alphabets (A-Z) | 26 |
+ | `lower_alnum` | `a` | lowercase alphabets + numerals (a-z + 0-9) | 36 |
+ | `alnum` | `A` | alphabets + numerals (a-z + A-Z + 0-9) | 62 |
+ | `graph` | `s` | ASCII printable symbols (`alnum` + `! @ $` etc.) | 94 |
+ | `xdigit` | `x` | hexadecimal digits, lowercase (`0-9a-f`) | 16 |
+ | `upper_xdigit` | `x` | hexadecimal digits, capital (`0-9A-F`) | 16 |
+ | `base32` |     | BASE32 digits, lowercase (`a-z` + `2-7`) | 32 |
+ | `base32upper` |     | BASE32 digits, capital (`A-Z` + `2-7`) | 32 |
+ | `base64` | `B` | BASE64 symbols (`A-Z` + `a-z` + `0-9` + `+` + `/`) | 64 |
+ | `base64_fssafe` | `b` | BASE64 filesystem-safe variant (`A-Z` + `a-z` + `0-9` + `-` + `_`) | 64 |
 
 ## Word Corpuses
 
@@ -38,15 +60,27 @@ There are some mnemonics for word-based passphrases.
    物理 [physics] 茶 [tea])
 
 The currently-available names for word sets are as follows:
-basicenglish, english (`e`), gutenberg10k (`E`), crossword, skey,
-naist-jdic-simple (`j`), naist-jdic (`J`), jwikipedia10k.
 
+ | name | mnemonic | English content | num. words |
+ |------|----------|---------|------------:|
+ | `basicenglish` |   | Basic English terms | 859 |
+ | `english` | `e` | extended Basic English | 2 009 |
+ | `gutenberg10k` | `E` | Top-10k common English words in Gutenberg Project | 9 912 |
+ | `crossword` |    | Words in Scrrabble Players Dictionary | 113 809 |
+ | `skey` |    | 4-char Words used in S/Key onetime password | 2 048 |
+
+ | name | mnemonic | Japanese content | num. words |
+ |------|----------|---------|------------:|
+ | `naist-jdic-simple` | `j` | Simple nouns in NAIST-JDIC | 37 614 |
+ | `naist-jdic` | `J` | Japanese words in NAIST-JDIC | 131 897 |
+ | `jwikipedia10k` | | Words extracted from top-10k Japanese Wikipedia | 6 688 |
+ 
 Separators can be put before mnemonics or set names to separate words.
 
  * `-E4`: use hyphen between words (e.g. `anyone-become-calendar`)
- * `,j3`: use comma between words (e.g. `angou,butsuri,cha`)
+ * `,[naist-jdic]3`: use comma between words (e.g. `angou,butsuri,cha`)
  * `"@"E3`: use at-mark between words (e.g. `anyone@become@calendar`)
- * `""E3`: no spaces between words (e.g. `anyonebecomecalendar`)
+ * `""[english]`: no spaces between words (e.g. `anyonebecomecalendar`)
 
 Allowed separators are space, hyphen, comma, underbar, period or any
 double-quoted string. Please note that use of space or
@@ -55,6 +89,16 @@ on most shell environment.
 (e.g. `make-password '""E3'` or `make-password ' J5'`)  
 If no separator is given, dictionary-words are space-separated and
 characters are not separated by default.
+
+### Wordset subset
+
+Wordset can be subset by the first characters using
+circumflex like `[english^a-ex-z]` or `[j^kst]`.  (both names and
+mnemonics are accepted before a circumflex).  Character-based sets can
+also be subset, if you need.  It is error to create a single-element or empty
+set of words/characters (e.g. `[d^a-z]` (no alphabet in the digit
+set), `[x^f-k]` (only `f` is contained), `[english^O]` (only
+October begins with capital O)).
 
 ## Compound passphrases and word separators
 
@@ -69,22 +113,15 @@ Separators can also be put before or between compound elements.
  * `a8-d8`: put hyphen between alphabet password and digits
    (e.g. `abcdefgh-12345678`)
 
-### Wordset subset
-
-Wordset subset can be taken by the first characters by
-circumflex like `[english^a-ex-z]` or `[j^kst]`.  (both names and
-mnemonics are accepted before a circumflex).  Character-sets can
-also be subset.  It is error to create a single-element or empty
-set of words/characters (e.g. `[d^a-z]` (no alphabet in the digit
-set), `[x^f-k]` (only `f` is contained), `[english^O]` (only
-October begins with capital O)).
-
 ## Entropy specification
 
 Entropy specifier is possibly the most important feature of this tool.
-A colon followed by a decimal number at the end means the required
-quality of generated passphrases in "bits". The last element of the
-format is automatically repeated to meet the required entropy.
+A colon followed by a decimal number at the end means the
+_minimum required quality_ of generated passphrases in "bits".
+More precisely ":_n_" is specified, generated passwords have at least
+2^_n_ possible combinations.
+To meet the requirement, the last element of the format is automatically
+repeated until the requirement satisfied.
 
  * `E:96`: a 96-bit passphrase from English words.  (e.g. `anyone
    become calendar dollar edit france garbage hole`: 8 words)
@@ -99,32 +136,37 @@ format is automatically repeated to meet the required entropy.
  * `-x4:128`: repeated set of 4 hexadecimal digits up to 128 bits.
    (e.g. `0123-4567-89ab-cdef-1234-5678-9abc-def0`)
 
-## Character combination set
 
-`{charsets}` specifies a character-combination set.  `Charsets` is
-a list of specifications for character-based sets, each of which
-can optionally be followed by a number.  Each element specifies
-that a generated password may contain characters from that set, and
-must contain the specified number of characters specific in that
-set.  Two character-based sets in the specification can have
-over-wrapping characters, provided that either one of these wholly
-contains the other (duplications are automatically subtracted).
-The length of the generated password is specified either by a
-length or an entropy specification, specified outside the brace.
-(yes, entropy is automatically computed!)
+## Character combinations
+
+This tool also generate passwords for systems that require some
+'conditions' about passwords, like "a digit and a capital character
+must be contained". Such restrictions are meaningless with
+machine-generated passwords with high randomness, but some systems
+wants them (to prevent human ignorance).
+
+So-called "combinatorial password set" is specified by syntax `{...}`.
+Inside the brace, there is a list of character-based sets,
+each of which can optionally be followed by a number (e.g. `{d1a1A1}`).
+
+Each list Element specifies that a generated password _may_ contain
+characters from that set, and _must_ contain the specified number of
+characters specific in that set.  As a shortcut, characters duplicated
+in two of those elements are removed from the larger set, if the
+smaller set is completely contained in the larger.  The length of the
+generated password is specified either by a length or an entropy
+specification, specified outside the brace.  (_Yes, entropy is
+automatically computed!_)
 
 Some examples: `{d1a1A1}10` specifies that the generated password
 is 10 characters, with one or more digits, one or more lower-case
 alphabets, and one or more capital alphabets.  
 (`A1` here means that characters contained in `A` but not in `a`
-and `d` (i.e. only capitals) must appear at least once.
-Accordingly, `a1` means at least one lower-case which are
-unshared with `d`, and `d1` means at least one digit.)
-
-`{daA}10` is effectively equivalent to `A10` (at least zero digits,
-lower-cases and capitals...), and `{X1x1}10` is error (capital
-hexadecimals and lower-case hexadecimals are only partially
-overlapping.)
+and `d` (i.e. capital alphabets) must appear at least once.
+Accordingly, `a1` means at least one lower-case alphabets
+(which are in `a` but not in `d`), and `d1` means at least one digit.)__
+The same set can be obtained by `{d1a1A1}:59`, as the set
+contains approx. 59.3 bits of entropy.
 
 Some useful combinations are as follows:
 
@@ -132,4 +174,11 @@ Some useful combinations are as follows:
  * `{A1a1d1}10` ... password containing all lower-case, capital and digits (`abCD0efg1HI`)
  * `{A1a1d1s1}10` ... also containing a symbol or more (`abc0e!1Fg$`)
 
-_Note: obviously, all of example outputs above are *intentionally* non-random at all.  Never use these as passphrases!_
+`{daA}10` is effectively equivalent to `A10` (at least zero digits,
+lower-cases and capitals...), and `{X1x1}10` is error (capital
+hexadecimals and lower-case hexadecimals are only partially
+overlapping.)
+
+## Final Note
+
+_obviously, all of example outputs above are *intentionally* non-random at all.  Never use these as passphrases!_

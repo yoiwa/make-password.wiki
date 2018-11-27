@@ -6,14 +6,13 @@
 
 * Usage
 
- * [[make-password: passphrase generation on command-line|Make-password]]
- * [[make-password-sheet: passphrase generation on command-line|Make-password-sheet]]
+   * [[make-password: passphrase generation on command-line|Make-password]]
+   * [[make-password-sheet: passphrase generation on command-line|Make-password-sheet]]
 
 * [[Various password/passphrase styles|Styles]]
 
-## [[Install|Installation]]
+* [[Install|Installation]]
 
-## [[Credits|Credits]]
+* [[Credits|Credits]]
 
-## [[Appendix: JSON data format|Json-data]]
-
+* [[Appendix: JSON data format|Json-data]]

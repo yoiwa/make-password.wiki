@@ -32,20 +32,20 @@ lowercase-alphabet or digits from 2 to 7.
 
 The currently-available names for character sets are as follows:
 
- | name | mnemonic | content | num. characters |
- |------|----------|---------|----------------:|
- | `[digit]` | `d` | decimal digits (`0-9`) | 10 |
- | `[lower]` | `l` | lowercase alphabets (`a-z`) | 26 |
- | `[upper]` |     | capital alphabets (`A-Z`) | 26 |
- | `[lower_alnum]` | `a` | lowercase alphabets + numerals (`a-z0-9`) | 36 |
- | `[alnum]` | `A` | alphabets + numerals (`a-zA-Z0-9`) | 62 |
- | `[graph]` | `s` | ASCII printable symbols (`!-~` or ``a-zA-Z0-9!-/:-@[-\`{-~``) | 94 |
- | `[xdigit]` | `x` | hexadecimal digits, lowercase (`0-9a-f`) | 16 |
- | `[upper_xdigit]` | `x` | hexadecimal digits, capital (`0-9A-F`) | 16 |
- | `[base32]` |     | BASE32 digits, lowercase (`a-z2-7`) | 32 |
- | `[base32upper]` |     | BASE32 digits, capital (`A-Z2-7`) | 32 |
- | `[base64]` | `B` | BASE64 symbols (`A-Za-z0-9+/`) | 64 |
- | `[base64_fssafe]` | `b` | BASE64 filesystem-safe variant (`A-Za-z0-9_-`) | 64 |
+ | name              | mnemonic | content                                                       | num. characters |
+ |-------------------|----------|---------------------------------------------------------------|----------------:|
+ | `[digit]`         | `d`      | decimal digits (`0-9`)                                        |              10 |
+ | `[lower]`         | `l`      | lowercase alphabets (`a-z`)                                   |              26 |
+ | `[upper]`         |          | capital alphabets (`A-Z`)                                     |              26 |
+ | `[lower_alnum]`   | `a`      | lowercase alphabets + numerals (`a-z0-9`)                     |              36 |
+ | `[alnum]`         | `A`      | alphabets + numerals (`a-zA-Z0-9`)                            |              62 |
+ | `[graph]`         | `s`      | ASCII printable symbols (`!-~` or ``a-zA-Z0-9!-/:-@[-\`{-~``) |              94 |
+ | `[xdigit]`        | `x`      | hexadecimal digits, lowercase (`0-9a-f`)                      |              16 |
+ | `[upper_xdigit]`  | `x`      | hexadecimal digits, capital (`0-9A-F`)                        |              16 |
+ | `[base32]`        |          | BASE32 digits, lowercase (`a-z2-7`)                           |              32 |
+ | `[base32upper]`   |          | BASE32 digits, capital (`A-Z2-7`)                             |              32 |
+ | `[base64]`        | `B`      | BASE64 symbols (`A-Za-z0-9+/`)                                |              64 |
+ | `[base64_fssafe]` | `b`      | BASE64 filesystem-safe variant (`A-Za-z0-9_-`)                |              64 |
 
 ## Word Corpuses
 
@@ -61,19 +61,19 @@ There are some mnemonics for word-based passphrases.
 
 The currently-available names for word sets are as follows:
 
- | name | mnemonic | English content | num. words |
- |------|----------|---------|------------:|
- | `[basicenglish]` |   | Basic English terms | 859 |
- | `[english]` | `e` | extended Basic English | 2 009 |
- | `[gutenberg10k]` | `E` | Top-10k common English words in Gutenberg Project | 9 912 |
- | `[crossword]` |    | Words in Scrrabble Players Dictionary | 113 809 |
- | `[skey]` |    | 4-char words used in S/Key onetime password | 2 048 |
+ | name             | mnemonic | English content                                   | num. words |
+ |------------------|----------|---------------------------------------------------|-----------:|
+ | `[basicenglish]` |          | Words for Basic English                           |        859 |
+ | `[english]`      | `e`      | extended Basic English                            |      2 009 |
+ | `[gutenberg10k]` | `E`      | Top-10k common English words in Gutenberg Project |      9 912 |
+ | `[crossword]`    |          | Words in Scrrabble Players Dictionary             |    113 809 |
+ | `[skey]`         |          | 4-char words used in S/Key onetime password       |      2 048 |
 
- | name | mnemonic | Japanese content | num. words |
- |------|----------|---------|------------:|
- | `[naist-jdic-simple]` | `j` | Simple nouns in NAIST-JDIC | 37 614 |
- | `[naist-jdic]` | `J` | Japanese words in NAIST-JDIC | 131 897 |
- | `[jwikipedia10k]` | | Top-10k words extracted from Japanese Wikipedia | 6 688 |
+ | name                  | mnemonic | Japanese content                                | num. words |
+ |-----------------------|----------|-------------------------------------------------|-----------:|
+ | `[naist-jdic-simple]` | `j`      | Simple nouns in NAIST-JDIC                      |     37 614 |
+ | `[naist-jdic]`        | `J`      | Japanese words in NAIST-JDIC                    |    131 897 |
+ | `[jwikipedia10k]`     |          | Top-10k words extracted from Japanese Wikipedia |      6 688 |
  
 Separators can be put before mnemonics or set names to separate words.
 
@@ -116,11 +116,11 @@ Separators can also be put before or between compound elements.
 ## Entropy specification
 
 Entropy specifier is possibly the most important feature of this tool.
-A colon followed by a decimal number at the end means the
+A colon followed by a decimal number at the end means 
 _minimum required quality_ of generated passphrases in "bits".
-More precisely, when ":_n_" is specified, generated passwords have at least
-2^_n_ possible combinations.
-To meet the requirement, the last element of the format is automatically
+More precisely, when ":_n_" is specified, generated passwords will have
+at least 2<sup><i>n</i></sup> possible combinations.
+To meet that requirement, the last element of the format is automatically
 repeated until satisfied.
 
  * `E:96`: a 96-bit passphrase from English words.  (e.g. `anyone
@@ -155,7 +155,7 @@ characters specific in that set.  As a shortcut, characters duplicated
 in two of those elements are removed from the larger set, if the
 smaller set is completely contained in the larger.  The length of the
 generated password is specified either by a length or by an entropy
-specification, specified outside the brace.  (_Yes, entropy is
+specification, specified outside the brace.  (_Yes, its entropy is
 automatically computed!_)
 
 Some examples: `{d1a1A1}10` specifies that the generated password
@@ -181,4 +181,4 @@ overlapping.)
 
 ## Final Note
 
-_Obviously, all of example outputs above are *intentionally* non-random at all.  Never use these as passphrases!_
+**Obviously, all of example outputs above are *intentionally* non-random at all.  Never use these as passphrases!**

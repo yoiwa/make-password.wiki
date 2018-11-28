@@ -2,6 +2,8 @@
 
 # make-password: Passphrase generator with corpus support
 
+**[Live Demo](https://make-password.dev.cpsec.aist.go.jp/) is available!**
+
 * [[About this program|About]]
 
 * Usage

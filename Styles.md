@@ -5,10 +5,10 @@
 In "make-password" tool, we can choose various styles of
 generated passphrases by "specifiers".
 
-Simple specifiers is like a short mnemonic like 
+Simple specifiers are like a short mnemonics like 
 `d16` (16 digits), `x8` (8 hexadecimals) or `A8` (8 alphabets or numeric digits),
 also `e5` (5 English words) or `-j5` (5 Japanese words separated by hyphens).
-We can put it together as `A8-d8` or `-e5-d10`.
+We can put them together as `A8-d8` or `-e5-d10`.
 
 Additionally, you can specify 'entropy' of generated passphrases in bits,
 like `e:100` or `j:100`, or `x:128`.
@@ -41,23 +41,22 @@ The currently-available names for character sets are as follows:
  | `[alnum]`         | `A`      | alphabets + numerals (`a-zA-Z0-9`)                            |              62 |
  | `[graph]`         | `s`      | ASCII printable symbols (`!-~` or ``a-zA-Z0-9!-/:-@[-\`{-~``) |              94 |
  | `[xdigit]`        | `x`      | hexadecimal digits, lowercase (`0-9a-f`)                      |              16 |
- | `[upper_xdigit]`  | `x`      | hexadecimal digits, capital (`0-9A-F`)                        |              16 |
+ | `[upper_xdigit]`  | `X`      | hexadecimal digits, capital (`0-9A-F`)                        |              16 |
  | `[base32]`        |          | BASE32 digits, lowercase (`a-z2-7`)                           |              32 |
  | `[base32upper]`   |          | BASE32 digits, capital (`A-Z2-7`)                             |              32 |
  | `[base64]`        | `B`      | BASE64 symbols (`A-Za-z0-9+/`)                                |              64 |
  | `[base64_fssafe]` | `b`      | BASE64 filesystem-safe variant (`A-Za-z0-9_-`)                |              64 |
 
-## Word Corpuses
+## Word Corpora
 
-There are some mnemonics for word-based passphrases.
+There are some mnemonics used for word-based passphrases.
 
  * `E4`: 4 random words chosen from nearly 10k-word English corpus.
    (e.g. `anyone become calendar`)  
    Lower-case `e` uses words from Basic English (2k-word).
 
  * `j3`: 3 random romanized Japanese words (nouns)
-   (e.g. `angou butsuri cha` ... corresponding to 暗号 [cryptography]
-   物理 [physics] 茶 [tea])
+   (e.g. `angou butsuri cha` ... corresponding to "暗号 物理 茶 [cryptography physics tea])
 
 The currently-available names for word sets are as follows:
 
@@ -82,10 +81,10 @@ Separators can be put before mnemonics or set names to separate words.
  * `"@"E3`: use at-mark between words (e.g. `anyone@become@calendar`)
  * `""[english]`: no spaces between words (e.g. `anyonebecomecalendar`)
 
-Allowed separators are space, hyphen, comma, underbar, period or any
+Allowed separators are space, hyphen, comma, under-bar, period or any
 double-quoted string. Please note that use of space or
 double-quotation will need single-quoting for the whole format spec
-on most shell environment.  
+on most shell environments.  
 (e.g. `make-password '""E3'` or `make-password ' J5'`)  
 If no separator is given, dictionary-words are space-separated and
 characters are not separated by default.
@@ -95,7 +94,7 @@ characters are not separated by default.
 Wordset can be subset by the first characters using
 circumflex like `[english^a-ex-z]` or `[j^kst]`.  (both names and
 mnemonics are accepted before a circumflex).  Character-based sets can
-also be subset, if you need.  It is error to create a single-element or empty
+also be subset, if you need.  It is an error to create a single-element or empty
 set of words/characters (e.g. `[d^a-z]` (no alphabet in the digit
 set), `[x^f-k]` (only `f` is contained), `[english^O]` (only
 the word October begins with capital O)).
@@ -139,17 +138,17 @@ repeated until satisfied.
 
 ## Character combinations
 
-This tool also generate passwords for systems that require some
-'conditions' about passwords, like "a digit and a capital character
+This tool can also generate passwords for systems that require some
+'conditions' about passwords, like "one digit and one capital character
 must be contained". Such restrictions are meaningless with
 machine-generated passwords with high randomness, but some systems
-wants them to prevent human ignorance.
+want them to prevent human ignorance.
 
 So-called "combinatorial password set" is specified by syntax `{...}`.
 Inside the brace, there is a list of character-based sets,
 each of which can optionally be followed by a number (e.g. `{d1a1A1}`).
 
-Each list Element specifies that a generated password _may_ contain
+Each list element specifies that a generated password _may_ contain
 characters from that set, and _must_ contain the specified number of
 characters specific in that set.  As a shortcut, characters duplicated
 in two of those elements are removed from the larger set, if the

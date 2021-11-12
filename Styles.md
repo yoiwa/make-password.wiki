@@ -46,6 +46,8 @@ The currently-available names for character sets are as follows:
  | `[base32upper]`   |          | BASE32 digits, capital (`A-Z2-7`)                             |              32 |
  | `[base64]`        | `B`      | BASE64 symbols (`A-Za-z0-9+/`)                                |              64 |
  | `[base64_fssafe]` | `b`      | BASE64 filesystem-safe variant (`A-Za-z0-9_-`)                |              64 |
+ | `[icao]`          |          | lowercase alphabets (`a-z`), ICAO phonetic alphabets hinted   |              26 |
+ | `[ICAO]`          |          | capital alphabets (`A-Z`), ICAO phonetic alphabets hinted     |              26 |
 
 ## Word Corpora
 
@@ -67,6 +69,8 @@ The currently-available names for word sets are as follows:
  | `[gutenberg10k]` | `E`      | Top-10k common English words in Gutenberg Project |      9 912 |
  | `[crossword]`    |          | Words in Scrrabble Players Dictionary             |    113 809 |
  | `[skey]`         |          | 4-char words used in S/Key onetime password       |      2 048 |
+ | `[icaowords]`    |          | ICAO Phonetic Alphabets spelled out, lower-case   |         26 |
+ | `[ICAOwords]`    |          | ICAO Phonetic Alphabets spelled out, upper-case   |         26 |
 
  | name                  | mnemonic | Japanese content                                | num. words |
  |-----------------------|----------|-------------------------------------------------|-----------:|

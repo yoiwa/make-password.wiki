@@ -7,7 +7,7 @@ make-password-sheet is like following:
 [
     { "entropy": 41.3594000115385,
       "hint": "[zero 0][one 1]234567",
-      "password": "12345678",
+      "password": "01234567",
       "separator": false },
     { "entropy": 0.0,
       "hint": "-",

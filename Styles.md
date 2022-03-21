@@ -48,6 +48,8 @@ The currently-available names for character sets are as follows:
  | `[base64_fssafe]` | `b`      | BASE64 filesystem-safe variant (`A-Za-z0-9_-`)                |              64 |
  | `[icao]`          |          | lowercase alphabets (`a-z`), ICAO phonetic alphabets hinted   |              26 |
  | `[ICAO]`          |          | capital alphabets (`A-Z`), ICAO phonetic alphabets hinted     |              26 |
+ | `[hiragana]`      |          | Japanese hiragana characters                                  |              46 |
+ | `[katakana]`      |          | Japanese katakana characters                                  |              46 |
 
 ## Word Corpora
 
@@ -71,12 +73,18 @@ The currently-available names for word sets are as follows:
  | `[skey]`         |          | 4-char words used in S/Key onetime password       |      2 048 |
  | `[icaowords]`    |          | ICAO Phonetic Alphabets spelled out, lower-case   |         26 |
  | `[ICAOwords]`    |          | ICAO Phonetic Alphabets spelled out, upper-case   |         26 |
+ | `[kana]`         |          | Romanization of Japanese kana characters          |         46 |
 
  | name                  | mnemonic | Japanese content                                | num. words |
  |-----------------------|----------|-------------------------------------------------|-----------:|
  | `[naist-jdic-simple]` | `j`      | Simple nouns in NAIST-JDIC                      |     37 614 |
  | `[naist-jdic]`        | `J`      | Japanese words in NAIST-JDIC                    |    131 897 |
  | `[jwikipedia10k]`     |          | Top-10k words extracted from Japanese Wikipedia |      6 688 |
+
+ | name                  | mnemonic | Others                                          | num. words      |
+ |-----------------------|----------|-------------------------------------------------|----------------:|
+ | `[uuid]`              |          | UUID, randomly generated (variant 2, version 4) | 2<sup>122</sup> |
+
  
 Separators can be put before mnemonics or set names to separate words.
 
